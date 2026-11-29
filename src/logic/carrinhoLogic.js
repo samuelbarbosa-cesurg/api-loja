@@ -28,6 +28,7 @@ export async function atualizarQuantidade(usuarioId, produtoId, quantidade) {
 
 	const produto = await produtosRepository.buscarPorId(produtoId);
 	await definirQuantidade(usuarioId, produto, quantidade);
+	return listarCarrinho(usuarioId);
 }
 
 async function definirQuantidade(usuarioId, produto, quantidade) {
@@ -50,6 +51,7 @@ export async function removerItem(usuarioId, produtoId) {
 	}
 
 	await carrinhoRepository.removerItem(usuarioId, produtoId);
+	return listarCarrinho(usuarioId);
 }
 
 export async function adicionarItem(usuarioId, produtoId, quantidade) {

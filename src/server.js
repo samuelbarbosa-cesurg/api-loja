@@ -26,7 +26,7 @@ const PORTA = Number(process.env.PORT || 3000);
 
 app.use((request, response, next) => {
   response.setHeader("Access-Control-Allow-Origin", "*");
-  response.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS,PATCH,DELETE");
+  response.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS,PUT,PATCH,DELETE");
   response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   if (request.method === "OPTIONS") return response.sendStatus(204);
   next();
@@ -39,6 +39,7 @@ app.get("/categorias", autenticar, categoriasController.listarCategorias);
 app.get("/formas-pagamento", autenticar, formasPagamentoController.listarFormasPagamento);
 app.get("/carrinho", autenticar, carrinhoController.listarCarrinho);
 app.post("/carrinho/itens", autenticar, carrinhoController.adicionarItem);
+app.put("/carrinho/itens/:produtoId", autenticar, carrinhoController.atualizarQuantidade);
 app.patch("/carrinho/itens/:produtoId", autenticar, carrinhoController.atualizarQuantidade);
 app.delete("/carrinho/itens/:produtoId", autenticar, carrinhoController.removerItem);
 app.delete("/carrinho", autenticar, carrinhoController.esvaziarCarrinho);

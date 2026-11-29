@@ -80,9 +80,9 @@ export async function atualizarQuantidade(request, response) {
         return response.status(400).json({erro: "A quantidade precisa ser um número inteiro maior que zero"})
       }
 
-      await carrinhoLogic.atualizarQuantidade(userId, produtoId, body.quantidade);
+      const carrinho = await carrinhoLogic.atualizarQuantidade(userId, produtoId, body.quantidade);
 
-      return response.status(200).send();
+      return response.status(200).json(carrinho);
     } catch (error) {
       console.error(`Erro ao atualizar item do carrinho: ${error.message}`);
       if(error instanceof ErroNaoEncontrado) {
@@ -135,9 +135,9 @@ export async function removerItem(request, response) {
         return response.status(400).json({erro: "O produtoId precisa ser um número inteiro maior que zero"})
       }
 
-      await carrinhoLogic.removerItem(userId, produtoId);
+      const carrinho = await carrinhoLogic.removerItem(userId, produtoId);
 
-      return response.status(200).send();
+      return response.status(200).json(carrinho);
     } catch (error) {
       console.error(`Erro ao remover item do carrinho: ${error.message}`);
       if(error instanceof ErroNaoEncontrado) {

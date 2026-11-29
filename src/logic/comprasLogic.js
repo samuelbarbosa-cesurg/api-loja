@@ -47,5 +47,5 @@ export async function criarCompra(usuarioId, formaPagamento) {
 		carrinho.itens
 	);
 
-	return compraId;
+	return buscarPorId(compraId, usuarioId);
 }

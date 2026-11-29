@@ -67,9 +67,9 @@ export async function criarCompra(request, response) {
         return response.status(400).json({erro: "A formaPagamento é obrigatória"})
       }
 
-      await comprasLogic.criarCompra(userId, formaPagamento);
+      const compra = await comprasLogic.criarCompra(userId, formaPagamento);
 
-      return response.status(201).json({"status":"confirmada"});
+      return response.status(201).json(compra);
     } catch (error) {
       console.error(`Erro ao criar compra: ${error.message}`);
       if(error instanceof ErroValidacao) {
